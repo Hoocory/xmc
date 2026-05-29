@@ -1,0 +1,29 @@
+K 25
+svn:wc:ra_dav:version-url
+V 51
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/data/obs
+END
+hrc_s_obs.par
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/data/obs/hrc_s_obs.par
+END
+acis_s_obs.par
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/data/obs/acis_s_obs.par
+END
+hrc_i_obs.par
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/data/obs/hrc_i_obs.par
+END
+acis_i_obs.par
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/data/obs/acis_i_obs.par
+END

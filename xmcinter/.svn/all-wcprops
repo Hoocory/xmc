@@ -1,0 +1,47 @@
+K 25
+svn:wc:ra_dav:version-url
+V 34
+/svn/xmc/!svn/ver/316/xmc/xmcinter
+END
+xmcinter.h
+K 25
+svn:wc:ra_dav:version-url
+V 45
+/svn/xmc/!svn/ver/316/xmc/xmcinter/xmcinter.h
+END
+xmcistat.h
+K 25
+svn:wc:ra_dav:version-url
+V 45
+/svn/xmc/!svn/ver/178/xmc/xmcinter/xmcistat.h
+END
+xmci3d.c
+K 25
+svn:wc:ra_dav:version-url
+V 43
+/svn/xmc/!svn/ver/234/xmc/xmcinter/xmci3d.c
+END
+xmcinter.c
+K 25
+svn:wc:ra_dav:version-url
+V 45
+/svn/xmc/!svn/ver/316/xmc/xmcinter/xmcinter.c
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 42
+/svn/xmc/!svn/ver/88/xmc/xmcinter/Makefile
+END
+xmci3d.h
+K 25
+svn:wc:ra_dav:version-url
+V 43
+/svn/xmc/!svn/ver/105/xmc/xmcinter/xmci3d.h
+END
+xmcistat.c
+K 25
+svn:wc:ra_dav:version-url
+V 45
+/svn/xmc/!svn/ver/178/xmc/xmcinter/xmcistat.c
+END

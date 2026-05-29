@@ -1,0 +1,23 @@
+K 25
+svn:wc:ra_dav:version-url
+V 47
+/svn/xmc/!svn/ver/2/xmc/xspec/src/xanlib/sysdep
+END
+lunlst.f
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/xspec/src/xanlib/sysdep/lunlst.f
+END
+extra.f
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/xspec/src/xanlib/sysdep/extra.f
+END
+trfnam.f
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/xspec/src/xanlib/sysdep/trfnam.f
+END

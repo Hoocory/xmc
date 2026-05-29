@@ -1,0 +1,365 @@
+K 25
+svn:wc:ra_dav:version-url
+V 50
+/svn/xmc/!svn/ver/17/xmc/marx_4.0-dist/marx/libsrc
+END
+acis_fef.c
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/acis_fef.c
+END
+parm.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/parm.c
+END
+source.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/source.c
+END
+interp.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/interp.c
+END
+Makefile.in
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/Makefile.in
+END
+config.hin
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/config.hin
+END
+hrc-i.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/hrc-i.c
+END
+parm.h
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/parm.h
+END
+rdb.c
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/rdb.c
+END
+config.h
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/config.h
+END
+_marx.h
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/_marx.h
+END
+hrc-s.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/hrc-s.c
+END
+util.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/util.c
+END
+disperse.c
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/disperse.c
+END
+s-user.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/11/xmc/marx_4.0-dist/marx/libsrc/s-user.c
+END
+eamirror.c
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/eamirror.c
+END
+mblur.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/mblur.c
+END
+s-image.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/s-image.c
+END
+hrma.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/hrma.c
+END
+sysconf.h
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/sysconf.h
+END
+s-point.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/s-point.c
+END
+ffield.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/ffield.c
+END
+marx-feat.h
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/marx-feat.h
+END
+s-disk.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/s-disk.c
+END
+s-rayfile.c
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/s-rayfile.c
+END
+hrc_i_geom.c
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/hrc_i_geom.c
+END
+argcargv.c
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/argcargv.c
+END
+marxio.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/marxio.c
+END
+fix_ee.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/fix_ee.c
+END
+argcargv.h
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/argcargv.h
+END
+spectrum.c
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/spectrum.c
+END
+prob.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/prob.c
+END
+hrc_s_geom.c
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/hrc_s_geom.c
+END
+acis-i.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/acis-i.c
+END
+caldb.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/caldb.c
+END
+photon.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/photon.c
+END
+data.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/data.c
+END
+detector.c
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/detector.c
+END
+s-saosac.c
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/s-saosac.c
+END
+mirror.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/mirror.c
+END
+s-beta.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/s-beta.c
+END
+wfold.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/wfold.c
+END
+marx.h
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/marx.h
+END
+source.def
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/source.def
+END
+acis_gain.c
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/acis_gain.c
+END
+modules.lis
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/modules.lis
+END
+dump_ee.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/dump_ee.c
+END
+dither.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/dither.c
+END
+acis-s.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/acis-s.c
+END
+marxerr.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/marxerr.c
+END
+diffract.c
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/diffract.c
+END
+s-gauss.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/s-gauss.c
+END
+reflect.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/reflect.c
+END
+drake.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/drake.c
+END
+acis_geom.c
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/acis_geom.c
+END
+pixlib.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/pixlib.c
+END
+s-line.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/s-line.c
+END
+trans.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/trans.c
+END
+grating.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/grating.c
+END
+detpix.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/libsrc/detpix.c
+END

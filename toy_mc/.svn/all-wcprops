@@ -1,0 +1,23 @@
+K 25
+svn:wc:ra_dav:version-url
+V 32
+/svn/xmc/!svn/ver/225/xmc/toy_mc
+END
+mos1_medium.fits
+K 25
+svn:wc:ra_dav:version-url
+V 47
+/svn/xmc/!svn/ver/2/xmc/toy_mc/mos1_medium.fits
+END
+toy_mc.c
+K 25
+svn:wc:ra_dav:version-url
+V 41
+/svn/xmc/!svn/ver/225/xmc/toy_mc/toy_mc.c
+END
+toy_mc_init.c
+K 25
+svn:wc:ra_dav:version-url
+V 44
+/svn/xmc/!svn/ver/2/xmc/toy_mc/toy_mc_init.c
+END

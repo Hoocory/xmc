@@ -1,0 +1,5 @@
+#!/bin/csh -f
+#xmc: generated automatically by configure.
+source /Users/kakigi/Documents/xmc/setup
+setenv LD_LIBRARY_PATH $HEADAS/lib
+/Users/kakigi/Documents/xmc/bin/xmc

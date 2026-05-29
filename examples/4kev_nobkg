@@ -1,0 +1,41 @@
+phicut -660 540
+psicut -520 680
+ecut 0.3 10.0 0.3 10.0
+binsize 0.5
+model TBabs*apec*beta
+newpar 1 0.01
+newpar 2 4
+newpar 3 0.3
+newpar 4 0.06247
+newpar 5 0.8
+newpar 6 80
+newpar 7 0
+newpar 8 0
+freeze 4
+oversim 1
+time 40000
+simulate
+bintype 1
+stat poisson
+typechi 5
+binsize 0.5
+show
+model TBabs*apec*sgauss
+newpar 1 0.01
+newpar 2 4.0
+newpar 3 0.3
+newpar 4 0.06247
+newpar 5 0
+newpar 6 0
+newpar 7 3.0
+newstep 5 360
+newstep 6 360
+newstep 2 2.0
+newstep 7 1.5
+freeze 1
+freeze 3
+freeze 4
+adaptivebin 20 1 1 10
+binsize 0.015
+oversim 10
+compare

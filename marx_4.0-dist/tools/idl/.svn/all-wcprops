@@ -1,0 +1,35 @@
+K 25
+svn:wc:ra_dav:version-url
+V 47
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/tools/idl
+END
+read_marx_file.pro
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/tools/idl/read_marx_file.pro
+END
+get_hetg_spect.pro
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/tools/idl/get_hetg_spect.pro
+END
+tg_extract.pro
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/tools/idl/tg_extract.pro
+END
+get_letg_spect.pro
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/tools/idl/get_letg_spect.pro
+END
+make_image.pro
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/tools/idl/make_image.pro
+END

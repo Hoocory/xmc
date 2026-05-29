@@ -1,0 +1,37 @@
+setenv CC gcc
+#setenv FC g77
+setenv FC gfortran
+setenv LEXTRA1 -lcurses
+setenv LEXTRA2 
+setenv LEXTRA3 
+setenv LEXTRA4 
+setenv HEADAS /storage/home/kaf33/work/heasoft_test/heasoft-6.15.1/x86_64-unknown-linux-gnu-libc2.12/
+setenv XMCDIR /storage/work/kaf33/xmc/
+#setenv PGPLOT_DIR $HEADAS/lib/
+setenv PGPLOT_DIR $HEADAS/bin/
+setenv PGPLOT_INC_DIR $HEADAS/include/
+setenv CFIO_INC_DIR $HEADAS/include/
+setenv MALLOC_INC_DIR /usr/include/
+setenv X11DIR /usr/lib64/
+setenv READLINEDIR /usr/lib64/
+setenv PNGDIR /usr/lib64/
+setenv XSFUNC $HEADAS/lib/
+setenv DYLD_LIBRARY_PATH $HEADAS/lib/
+setenv XMCDATADIR /storage/home/kaf33/work/xmc_data/
+setenv RESPONSE_DIR /storage/home/kaf33/work/xmc_data/
+setenv MARXLIBDIR /storage/work/kaf33/xmc/marx_4.0-dist/lib/
+setenv RGS_PHREBIN 24
+setenv RGS_BETAREBIN 3
+setenv RGS_YREBIN 3
+setenv CHANDRA_PHREBIN 24
+setenv CHANDRA_BETAREBIN 2
+setenv CHANDRA_YREBIN 2
+setenv MAXPHOTONS 40000000
+setenv PGPLOT_DEV /XWINDOW
+setenv CPGPLOT_DEV /XWINDOW
+setenv XANADU /storage/work/kaf33/xmc/xspec/
+setenv XSPEC_MDATA_DIR /storage/work/kaf33/xmc/xspec/spectral/xspec/manager/
+setenv LMODDIR /storage/work/kaf33/xmc/xspec/src/spectral/xspec/src/functions
+setenv PGPLOT_RGB $HEADAS/lib/rgb.txt
+setenv PGPLOT_FONT $HEADAS/lib/grfont.dat
+#setenv PGPLOT_FONT $HEADAS/lib/grfont.dat

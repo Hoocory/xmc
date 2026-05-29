@@ -1,0 +1,4 @@
+#!/bin/csh -f
+#xmcl: generated automatically by configure.
+source /Users/kakigi/Documents/xmc/setup
+/Users/kakigi/Documents/xmc/bin/xmc

@@ -1,0 +1,121 @@
+Using CVS
+*********
+ 
+                                                                                
+i) For the first time:
+ 
+In the directory in which you want the xmc module to appear as a working
+directory:
+
+> cvs -d /afs/slac/g/ki/ki01/cvs/ co xmc
+
+or if you are working remotely (setenv CVS_RSH ssh):
+
+> cvs -d:ext:<user>@<host>:/afs/slac/g/ki/ki01/cvs/ co xmc
+
+
+"co" stands for "checkout". All cvs commands may be followed by the option "-d"
+followed by the name of the CVS repository (cvsroot directory). This will give
+you an xmc directory with all the above contents, plus a directory called "CVS"
+in each of the xmc subdirectories. In each of these CVS directories there is a
+file called "Root" containing the location of the repository, so that from now
+on you do not need the -d option.
+
+ 
+ii) To get the latest version of the code:
+ 
+In the subdirectory you want to update:
+ 
+> cvs update
+ 
+For example, to ensure all files are up to date, do this from the xmc directory
+itself. CVS will then recursively move through the file tree comparing the
+contents of your xmc directory with that of the xmc module in the repository.
+Comments are supplied to show you whereabouts in the tree CVS has got to, e.g.
+
+cvs update: Updating src
+                                                                                
+Where there is a mismatch, CVS prints the offending filename with a letter next
+to it:
+                                                                                
+M file.txt .................. You have Modified file.txt so that it doesn't
+                              match the repository file.txt
+                               
+U file.txt .................. Someone else has modified file.txt, so CVS has
+                              Updated your copy using that in the repository
+                                                                                
+P file.txt .................. Someone else has modified file.txt, so CVS has
+                              Patched your copy using that in the repository,
+                              and may have done it wrongly...
+
+C file.txt .................. Both you and someone else have modified file.txt,
+                              and CVS cannot merge the two together (in which
+                              case you would get a "U" label) - a Conflict has
+                              occurred. What you get is a (non-compilable) file
+                              with BOTH sets of modifications in it, which you
+                              have to edit in order to merge both sets of
+                              changes sensibly. You may have to interact with
+                              your co-workers at this point!
+
+                                                                                
+iii) To include your modifications into the package:
+                                                                                
+To add the file "file.txt" to the repository:
+                                                                                
+> cvs add file.txt
+                                                                                
+This labels your local copy of "file.txt" such that when you run
+                                                                                
+> cvs commit file.txt
+                                                                                
+the file is added to the repository. Likewise, to remove a file from the
+repository, do
+                                                                                
+> cvs remove file.txt
+> cvs commit file.txt
+                                                                                
+Simply updating the repository with your modified (already existing) file.txt
+is done with
+
+> cvs commit file.txt
+                                                                                
+Whenever you commit a change to a file, you'll be given an editor screen in
+which to enter your comments. Don't include your userid, the date or the time,
+CVS will include this automatically. An example of a good comment might be
+
+                                                                                
+Beta model profile now included, given label
+  Model=2
+Model parameters are
+  Pars(1) = core radius / arcsec
+  Pars(2) = beta parameter
+See xmc.h and gubbins.c for corresponding changes.
+                                                                                
+Compiled ok under both darwin and linux, tested ok on testdata.dat
+                                                                                
+Possible problems at very small scale radius.
+Possible speed-up by analytic projection pending.
+                                                                                
+                                                                                
+You can then read this (and all the other comments for that file) by doing
+                                                                                
+> cvs log file.txt
+                                                                                
+which prints the history of the file, most recent changes first.
+                                                                                
+IMPORTANT - for the sanity of all involved it is best if you only submit code
+that you know at least compiles! If you can rigorously test it locally as well
+then so much the better.
+
+                                                                                                                                                     
+For more details about CVS, and more commands for monitoring the repository
+etc, see the CVS man page on a linux machine, or read the following web pages:
+
+
+http://www.slac.stanford.edu/BFROOT/www/Computing/Environment/Tools/CVS-BF.html
+http://cvsbook.red-bean.com/OSDevWithCVS_3E.pdf
+http://www.cvshome.org/docs/manual/
+
+                                                                         
+
+                                                                                

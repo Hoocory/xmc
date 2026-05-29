@@ -1,0 +1,288 @@
+#!/bin/tcsh
+#
+# Configure script - makes text file "setup" which is sourced by xmc 
+#   executable script 
+#
+# History:
+# 	May 2004	Version 1.0 JRP
+#	June 2004	Adapted for linux etc PJM
+#
+
+echo "Configure script for xmc - writing setup file"
+
+if ( -e setup ) then 
+  rm setup 
+endif  
+
+set UNAME=`uname`
+echo "Operating sytem: "${UNAME}
+
+set CC=gcc
+set LEXTRA1=
+set LEXTRA2=
+set LEXTRA3=
+set LEXTRA4=
+set LF1=
+
+if ( $UNAME == 'Darwin')  then 
+    set local='/sw'
+    set CC=gcc
+    set FC=g95
+    set LEXTRA1='-laquaterm' 
+    set LEXTRA2='-Wl,-framework'
+    set LEXTRA3='-Wl,Foundation'
+    set LEXTRA4=''
+    set LF1='-noprebind'
+endif
+if ( $UNAME == 'SunOS' ) then
+    set local='/lib'
+    set CC=gcc
+    set LEXTRA1='-lsocket'
+    set LEXTRA2='-lnsl'
+    set LEXTRA3='-ltermcap'
+endif
+if ( $UNAME == 'Linux' ) then
+    set local='/lib'
+    set CC=gcc
+    set FC=g77
+    set LEXTRA1='-lcurses'
+endif
+
+echo 'setenv CC '${CC} >> setup
+echo 'setenv FC '${FC} >> setup
+echo 'setenv LEXTRA1 '${LEXTRA1} >> setup
+echo 'setenv LEXTRA2 '${LEXTRA2} >> setup
+echo 'setenv LEXTRA3 '${LEXTRA3} >> setup
+echo 'setenv LEXTRA4 '${LEXTRA4} >> setup
+
+pwd | awk '{print "setenv XMCDIR "$0"/"}' >> setup
+pwd | awk '{print "Setting XMC directory to: "$0}'
+
+set dir="~"
+
+libpgplot: 
+set string=`find $dir /usr $local -name "libcpgplot.a" |& grep -v "ermission denied" | tail -1 | sed -e "s/libcpgplot.a//"`
+if ( $string == "" ) then
+  echo -n "Enter path to libcpgplot.a: "
+  set dir = $< 
+  goto libpgplot
+endif
+echo $string | awk '{print "setenv PGPLOT_DIR "$0}' >> setup
+
+cpgplot: 
+set string=`find $dir /usr $local -name "cpgplot.h" |& grep -v "ermission denied" | tail -1 | sed -e "s/cpgplot.h//"`
+if ( $string == "" ) then
+  echo -n "Enter path to cpgplot.h: "
+  set dir = $< 
+  goto cpgplot
+endif
+echo $string | awk '{print "setenv PGPLOT_INC_DIR "$0}' >> setup
+
+set dir="~"
+
+#libcfitsio:
+#set string=`find $dir /usr $local -name "libcfitsio.a" |& grep -v "ermission denied" | tail -1 | sed -e "s/libcfitsio.a//"`
+#if ( $string == "" ) then
+#  echo -n "Enter path to libcfitsio.a: "
+#  set dir = $< 
+#  goto libcfitsio
+#endif
+#echo $string | awk '{print "setenv CFIODIR "$0}' >> setup
+
+fitsio:
+set string=`find $dir /usr $local -name "fitsio.h" |& grep -v "ermission denied" | grep headas | tail -1 | sed -e "s/fitsio.h//"`
+if ( $string == "" ) then
+  echo -n "Enter path to fitsio.h: "
+  set dir = $< 
+  goto fitsio
+endif
+echo $string | awk '{print "setenv CFIO_INC_DIR "$0}' >> setup
+
+set dir="~"
+
+malloc:
+set string=`find /usr/include $dir $local -name "malloc.h" |& grep -v "ermission denied" | sed -e "s/malloc.h//" | tail -1`
+if ( $string == "" ) then
+  echo -n "Enter path to malloc.h: "
+  set dir = $< 
+  goto malloc
+endif
+echo $string | awk '{print "setenv MALLOC_INC_DIR "$0}' >> setup
+
+set dir="~"
+
+x11:
+set string=`find $dir /usr $local -name "libX11.a" |& grep -v "ermission denied" | tail -1 | sed -e "s/libX11.a//"`
+if ( $string == "" ) then
+  echo -n "Enter path to libX11.a: "
+  set dir = $< 
+  goto x11
+endif
+echo $string | awk '{print "setenv X11DIR "$0}' >> setup
+
+set dir="~"
+
+readline:
+set string=`find $dir /usr $local -name "libreadline.a" |& grep -v "ermission denied" | tail -1 |  sed -e "s/libreadline.a//"`
+if ( $string == "" ) then
+  echo -n "Enter path to libreadline.a: "
+  set dir = $< 
+  goto readline
+endif
+echo $string | awk '{print "setenv READLINEDIR "$0}' >> setup
+
+set dir="~"
+
+png:
+set string=`find $dir /usr $local -name "libpng.a" |& grep -v "ermission denied" |  tail -1 | sed -e "s/libpng.a//"`
+if ( $string == "" ) then
+  echo -n "Enter path to libpng.a: "
+  set dir = $< 
+  goto png
+endif
+echo $string | awk '{print "setenv PNGDIR "$0}' >> setup
+
+set dir="~"
+
+XSFunctions:
+set string=`find $dir /usr $local -name "libXSFunctions.dylib" |& grep -v "ermission denied" | grep -v Xspec | tail -1 | sed -e "s/libXSFunctions.dylib//"`
+if ( $string == "" ) then
+  echo -n "Enter path to libXSFunctions.dylib: "
+  set dir = $< 
+  goto XSFunctions
+endif
+echo $string | awk '{print "setenv XSFUNC "$0}' >> setup
+echo $string | awk '{print "setenv DYLD_LIBRARY_PATH "$0}' >> setup
+
+set dir="~"
+
+HEADAS:
+set string=`find $dir /usr $local -name "headas-init.csh" |& grep -v "ermission denied" | grep -v BUILD | grep -v BLD | grep -v Xspec | grep -v tcltk | grep -v lib | grep -v swift | grep -v suzaku | grep -v integral | tail -1 | sed -e "s/headas-init.csh//"`
+if ( $string == "" ) then
+  echo -n "Enter path to headas-init.csh: "
+  set dir = $< 
+  goto HEADAS
+endif
+echo $string | awk '{print "setenv HEADAS "$0}' >> setup
+
+set dir="~"
+
+xmcdata:
+
+if ( -e xmc_data/rgs1_response.fit ) then
+  set string=$cwd/xmc_data
+else if ( -e xmc_data ) then
+  echo "xmc_data exists but does not contain the right files. Sort this out and reconfigure."
+  goto finish
+else
+  set string=`find $dir /usr $local -name "rgs1_response.fit" |& grep -v "ermission denied" | tail -1 | sed -e "s/rgs1_response.fit//"`
+  if ( $string == "" ) then
+    echo -n "Enter full path to rgs1_response.fit and other xmc data files: "
+    set dir = $< 
+    goto xmcdata
+  endif
+  ln -s $string .
+endif
+  
+echo $string | awk '{print "setenv XMCDATADIR "$0}' >> setup
+echo $string | awk '{print "setenv RESPONSE_DIR "$0}' >> setup
+if ( -e tempfile ) then 
+  rm tempfile
+endif
+echo $string  | awk '{print "set DATADIR="$0}' >> tempfile
+source tempfile
+rm tempfile
+
+marx:
+pwd | awk '{print "setenv MARXLIBDIR "$0"/marx_4.0-dist/lib/"}' >> setup
+
+echo 'setenv RGS_PHREBIN 24' >> setup
+echo 'setenv RGS_BETAREBIN 3' >> setup
+echo 'setenv RGS_YREBIN 3' >> setup
+echo 'setenv CHANDRA_PHREBIN 24' >> setup
+echo 'setenv CHANDRA_BETAREBIN 2' >> setup
+echo 'setenv CHANDRA_YREBIN 2' >> setup
+echo 'setenv MAXPHOTONS 40000000' >> setup
+echo 'setenv PGPLOT_DEV /XWINDOW' >> setup
+echo 'setenv CPGPLOT_DEV /XWINDOW' >> setup
+pwd | awk '{print "setenv XANADU "$0"/xspec/"}' >> setup
+
+pwd | awk '{print "setenv XSPEC_MDATA_DIR "$0"/xspec/spectral/xspec/manager/"}' >> setup
+
+chdir xspec
+if ( -e spectral ) then 
+  rm spectral
+endif
+ln -s ${DATADIR}/spectral spectral
+chdir ..
+
+pwd | awk '{print "setenv LMODDIR "$0"/xspec/src/spectral/xspec/src/functions"}' >> setup
+
+#xmc script
+
+if ( -e xmc ) then 
+  rm xmc
+endif
+echo "#\!/bin/csh -f" >> xmc
+echo "#xmc: generated automatically by configure." >> xmc
+pwd | awk '{print "source "$0"/setup"}' >> xmc
+pwd | awk '{print $0"/bin/xmc_stable"}' >> xmc
+chmod +x xmc
+echo 'Run xmc (stable version) with "xmc"'
+
+#xmc local script
+
+if ( -e xmcl ) then 
+  rm xmcl 
+endif
+echo "#\!/bin/csh -f" >> xmcl
+echo "#xmcl: generated automatically by configure." >> xmcl
+pwd | awk '{print "source "$0"/setup"}' >> xmcl
+pwd | awk '{print $0"/bin/xmc"}' >> xmcl
+chmod +x xmcl
+echo 'Run xmc (development version) with "xmcl"'
+
+#mpi compiler?
+
+mpi:
+
+if ( -e model_fit/mpiexists.h ) then 
+  rm model_fit/mpiexists.h
+endif
+
+set dir="~"
+
+set string=`find $dir /usr $local -name "mpicc" |& grep -v "ermission denied"`
+if ( $string == "" ) then
+  echo -n "Enter path to mpi compiler (0 for no availablity): "
+  set dir = $< 
+  if ( $dir == "0" ) then
+    echo 'Using standard compilers'
+    touch model_fit/mpiexists.h
+    goto directories
+  else
+    goto mpi
+  endif  
+endif
+
+echo 'Using mpi compilers:'
+echo '#define MPI 1' >> model_fit/mpiexists.h
+echo 'setenv CC mpicc' >> setup
+echo 'setenv CC mpicc' 
+echo 'setenv FC mpif77' >> setup
+echo 'setenv FC mpif77'
+
+directories:
+
+if ( -e bin ) then 
+  /bin/rm -r bin
+endif
+mkdir bin
+if ( -e lib ) then 
+  /bin/rm -r lib
+endif
+mkdir lib
+
+echo '...Configuration complete.'
+
+finish:

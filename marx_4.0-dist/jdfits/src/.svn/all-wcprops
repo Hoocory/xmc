@@ -1,0 +1,167 @@
+K 25
+svn:wc:ra_dav:version-url
+V 49
+/svn/xmc/!svn/ver/25/xmc/marx_4.0-dist/jdfits/src
+END
+fitsbin.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitsbin.c
+END
+copyfits.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/copyfits.c
+END
+fitscopy.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitscopy.c
+END
+Makefile.in
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/Makefile.in
+END
+btread.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/btread.c
+END
+config.hin
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/config.hin
+END
+makefits.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/makefits.c
+END
+fitshdr.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitshdr.c
+END
+fitsheap.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitsheap.c
+END
+fitsuser.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitsuser.c
+END
+fits.c
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fits.c
+END
+ieee.c
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/ieee.c
+END
+config.h
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/config.h
+END
+fitsfmt.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitsfmt.c
+END
+modules.lis
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/modules.lis
+END
+fits2idl.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fits2idl.c
+END
+fitswrite.c
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitswrite.c
+END
+fitsmisc.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitsmisc.c
+END
+julian.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/julian.c
+END
+fitsio.inc
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitsio.inc
+END
+sysconf.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/22/xmc/marx_4.0-dist/jdfits/src/sysconf.c
+END
+fitswbin.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitswbin.c
+END
+_jdfits.h
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/_jdfits.h
+END
+jdfits.h
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/jdfits.h
+END
+sysconf.h
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/sysconf.h
+END
+fitsdump.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitsdump.c
+END
+fitsio.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdfits/src/fitsio.c
+END

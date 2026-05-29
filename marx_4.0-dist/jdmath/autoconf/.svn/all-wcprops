@@ -1,0 +1,41 @@
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/autoconf
+END
+install.sh
+K 25
+svn:wc:ra_dav:version-url
+V 64
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/autoconf/install.sh
+END
+Makefile.in
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/autoconf/Makefile.in
+END
+configure.in
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/autoconf/configure.in
+END
+mkinsdir.sh
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/autoconf/mkinsdir.sh
+END
+config.guess
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/autoconf/config.guess
+END
+config.sub
+K 25
+svn:wc:ra_dav:version-url
+V 64
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/autoconf/config.sub
+END

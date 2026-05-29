@@ -1,0 +1,209 @@
+K 25
+svn:wc:ra_dav:version-url
+V 35
+/svn/xmc/!svn/ver/316/xmc/model_fit
+END
+output_old.c
+K 25
+svn:wc:ra_dav:version-url
+V 46
+/svn/xmc/!svn/ver/2/xmc/model_fit/output_old.c
+END
+usermodel.c
+K 25
+svn:wc:ra_dav:version-url
+V 47
+/svn/xmc/!svn/ver/225/xmc/model_fit/usermodel.c
+END
+resonantscattersetup.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/model_fit/resonantscattersetup.c
+END
+output.c
+K 25
+svn:wc:ra_dav:version-url
+V 44
+/svn/xmc/!svn/ver/316/xmc/model_fit/output.c
+END
+arnaud_rothenflug.ioneq
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/model_fit/arnaud_rothenflug.ioneq
+END
+ran1.c
+K 25
+svn:wc:ra_dav:version-url
+V 40
+/svn/xmc/!svn/ver/2/xmc/model_fit/ran1.c
+END
+model_fit.c
+K 25
+svn:wc:ra_dav:version-url
+V 47
+/svn/xmc/!svn/ver/316/xmc/model_fit/model_fit.c
+END
+usermodel.h
+K 25
+svn:wc:ra_dav:version-url
+V 45
+/svn/xmc/!svn/ver/2/xmc/model_fit/usermodel.h
+END
+model_fit.h
+K 25
+svn:wc:ra_dav:version-url
+V 47
+/svn/xmc/!svn/ver/316/xmc/model_fit/model_fit.h
+END
+mazzotta_etal.ioneq
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/svn/xmc/!svn/ver/2/xmc/model_fit/mazzotta_etal.ioneq
+END
+combine.c
+K 25
+svn:wc:ra_dav:version-url
+V 43
+/svn/xmc/!svn/ver/2/xmc/model_fit/combine.c
+END
+hunt.c
+K 25
+svn:wc:ra_dav:version-url
+V 40
+/svn/xmc/!svn/ver/2/xmc/model_fit/hunt.c
+END
+resonantscatter.c
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/svn/xmc/!svn/ver/225/xmc/model_fit/resonantscatter.c
+END
+hydro.c
+K 25
+svn:wc:ra_dav:version-url
+V 41
+/svn/xmc/!svn/ver/2/xmc/model_fit/hydro.c
+END
+callmodel.c
+K 25
+svn:wc:ra_dav:version-url
+V 47
+/svn/xmc/!svn/ver/314/xmc/model_fit/callmodel.c
+END
+lines_rgsband.dat
+K 25
+svn:wc:ra_dav:version-url
+V 51
+/svn/xmc/!svn/ver/2/xmc/model_fit/lines_rgsband.dat
+END
+model.par
+K 25
+svn:wc:ra_dav:version-url
+V 45
+/svn/xmc/!svn/ver/314/xmc/model_fit/model.par
+END
+gasdev.c
+K 25
+svn:wc:ra_dav:version-url
+V 42
+/svn/xmc/!svn/ver/2/xmc/model_fit/gasdev.c
+END
+cmfunc.c
+K 25
+svn:wc:ra_dav:version-url
+V 44
+/svn/xmc/!svn/ver/314/xmc/model_fit/cmfunc.c
+END
+kstest.c
+K 25
+svn:wc:ra_dav:version-url
+V 42
+/svn/xmc/!svn/ver/2/xmc/model_fit/kstest.c
+END
+nrutil.c
+K 25
+svn:wc:ra_dav:version-url
+V 44
+/svn/xmc/!svn/ver/314/xmc/model_fit/nrutil.c
+END
+sortfloat.c
+K 25
+svn:wc:ra_dav:version-url
+V 45
+/svn/xmc/!svn/ver/2/xmc/model_fit/sortfloat.c
+END
+find.c
+K 25
+svn:wc:ra_dav:version-url
+V 42
+/svn/xmc/!svn/ver/314/xmc/model_fit/find.c
+END
+colors
+K 25
+svn:wc:ra_dav:version-url
+V 40
+/svn/xmc/!svn/ver/2/xmc/model_fit/colors
+END
+erfcc.c
+K 25
+svn:wc:ra_dav:version-url
+V 41
+/svn/xmc/!svn/ver/2/xmc/model_fit/erfcc.c
+END
+nrutil.h
+K 25
+svn:wc:ra_dav:version-url
+V 42
+/svn/xmc/!svn/ver/2/xmc/model_fit/nrutil.h
+END
+amoeba.c
+K 25
+svn:wc:ra_dav:version-url
+V 42
+/svn/xmc/!svn/ver/2/xmc/model_fit/amoeba.c
+END
+nr.h
+K 25
+svn:wc:ra_dav:version-url
+V 38
+/svn/xmc/!svn/ver/2/xmc/model_fit/nr.h
+END
+adaptivebin.c
+K 25
+svn:wc:ra_dav:version-url
+V 48
+/svn/xmc/!svn/ver/47/xmc/model_fit/adaptivebin.c
+END
+xmc_random.c
+K 25
+svn:wc:ra_dav:version-url
+V 48
+/svn/xmc/!svn/ver/314/xmc/model_fit/xmc_random.c
+END
+sort.c
+K 25
+svn:wc:ra_dav:version-url
+V 40
+/svn/xmc/!svn/ver/2/xmc/model_fit/sort.c
+END
+adaptivebin.h
+K 25
+svn:wc:ra_dav:version-url
+V 48
+/svn/xmc/!svn/ver/48/xmc/model_fit/adaptivebin.h
+END
+xmc_random.h
+K 25
+svn:wc:ra_dav:version-url
+V 48
+/svn/xmc/!svn/ver/314/xmc/model_fit/xmc_random.h
+END
+make_model.c
+K 25
+svn:wc:ra_dav:version-url
+V 48
+/svn/xmc/!svn/ver/316/xmc/model_fit/make_model.c
+END

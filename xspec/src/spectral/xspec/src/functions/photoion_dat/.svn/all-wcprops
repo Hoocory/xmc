@@ -1,0 +1,77 @@
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat
+END
+xi_ions.dat
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/xi_ions.dat
+END
+verner_partial_PIsigmas.dat
+K 25
+svn:wc:ra_dav:version-url
+V 103
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/verner_partial_PIsigmas.dat
+END
+verner_photo.dat
+K 25
+svn:wc:ra_dav:version-url
+V 92
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/verner_photo.dat
+END
+neutral.tau
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/neutral.tau
+END
+highn.dat
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/highn.dat
+END
+temperature.dat
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/temperature.dat
+END
+H_recombination.dat
+K 25
+svn:wc:ra_dav:version-url
+V 95
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/H_recombination.dat
+END
+abundance.dat
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/abundance.dat
+END
+xi.dat
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/xi.dat
+END
+He_recombination.dat
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/He_recombination.dat
+END
+line.dat
+K 25
+svn:wc:ra_dav:version-url
+V 84
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/line.dat
+END
+oscillator_he.dat
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/svn/xmc/!svn/ver/2/xmc/xspec/src/spectral/xspec/src/functions/photoion_dat/oscillator_he.dat
+END

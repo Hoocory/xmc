@@ -1,0 +1,53 @@
+K 25
+svn:wc:ra_dav:version-url
+V 33
+/svn/xmc/!svn/ver/316/xmc/acis_mc
+END
+acis_mc.c
+K 25
+svn:wc:ra_dav:version-url
+V 43
+/svn/xmc/!svn/ver/314/xmc/acis_mc/acis_mc.c
+END
+acis_mc_init.c
+K 25
+svn:wc:ra_dav:version-url
+V 48
+/svn/xmc/!svn/ver/315/xmc/acis_mc/acis_mc_init.c
+END
+acis_backgroundmontecarlo.c
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/svn/xmc/!svn/ver/316/xmc/acis_mc/acis_backgroundmontecarlo.c
+END
+mkdetmap.c
+K 25
+svn:wc:ra_dav:version-url
+V 44
+/svn/xmc/!svn/ver/314/xmc/acis_mc/mkdetmap.c
+END
+acis.h
+K 25
+svn:wc:ra_dav:version-url
+V 40
+/svn/xmc/!svn/ver/315/xmc/acis_mc/acis.h
+END
+bilinear.c
+K 25
+svn:wc:ra_dav:version-url
+V 44
+/svn/xmc/!svn/ver/272/xmc/acis_mc/bilinear.c
+END
+mc_cut_acis.c
+K 25
+svn:wc:ra_dav:version-url
+V 47
+/svn/xmc/!svn/ver/314/xmc/acis_mc/mc_cut_acis.c
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 42
+/svn/xmc/!svn/ver/314/xmc/acis_mc/Makefile
+END

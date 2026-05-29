@@ -1,0 +1,71 @@
+K 25
+svn:wc:ra_dav:version-url
+V 45
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp
+END
+marx2fits.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp/marx2fits.c
+END
+argcargv.h
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp/argcargv.h
+END
+marxrsp.lis
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp/marxrsp.lis
+END
+rsp.c
+K 25
+svn:wc:ra_dav:version-url
+V 51
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp/rsp.c
+END
+ChangeLog
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp/ChangeLog
+END
+cfits.c
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp/cfits.c
+END
+rspdump.c
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp/rspdump.c
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 54
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp/Makefile
+END
+argcargv.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp/argcargv.c
+END
+marxrsp.c
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp/marxrsp.c
+END
+cfits.h
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marxrsp/cfits.h
+END

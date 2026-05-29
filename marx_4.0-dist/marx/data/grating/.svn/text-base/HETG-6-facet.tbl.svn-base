@@ -1,0 +1,48 @@
+#
+# This file consists of a number of whitespace delimited columns.  
+# The first two columns define a sector, and the rest of the columns 
+# specify values for that sector.
+# 
+# The first column specifies the starting angle of the sector (in degrees)
+# measured from the top (+Z axis) of the UN-ROTATED torus.  Thus, the 
+# spacecraft +Y axis is at 90 degrees and the -Y axis is at 270.
+#
+# The second column specifies the location of the send of the sector.
+#
+# The 3rd and 4th columns specifies the alignment error as follows.  The 
+# 3rd column specifies the alignment error offset, call it 'a'.  The 4th 
+# column specifies the uncertaintly in 'a'.  Call it da.  Then the actual
+# alignment error a ray will experience is given by 'a + da*g' where g is
+# a normally distributed random number with unit variance.
+# The units for the 3rd and 4th columns are in arc-minutes.
+#
+# The 5th and 6th columns specify the dp_over_p that the ray will experience.
+# Call the 5th column 'p' and the 6th column 'dp'.  The dp_over_p value
+# will be computed via 'p + dp*g' where g is a normally distributed 
+# random number with unit variance.
+#
+#Start	Stop	a	da	p	dp
+0.00000	16.5000	-1.35000	1.00000	0.00000	0.000146000
+16.5000	30.0000	1.65000	1.00000	0.00000	0.000146000
+30.0000	46.5000	-1.35000	1.00000	0.00000	0.000146000
+46.5000	60.0000	1.65000	1.00000	0.00000	0.000146000
+60.0000	76.5000	-1.35000	1.00000	0.00000	0.000146000
+76.5000	90.0000	1.65000	1.00000	0.00000	0.000146000
+90.0000	106.500	-1.35000	1.00000	0.00000	0.000146000
+106.500	120.000	1.65000	1.00000	0.00000	0.000146000
+120.000	136.500	-1.35000	1.00000	0.00000	0.000146000
+136.500	150.000	1.65000	1.00000	0.00000	0.000146000
+150.000	166.500	-1.35000	1.00000	0.00000	0.000146000
+166.500	180.000	1.65000	1.00000	0.00000	0.000146000
+180.000	196.500	-1.35000	1.00000	0.00000	0.000146000
+196.500	210.000	1.65000	1.00000	0.00000	0.000146000
+210.000	226.500	-1.35000	1.00000	0.00000	0.000146000
+226.500	240.000	1.65000	1.00000	0.00000	0.000146000
+240.000	256.500	-1.35000	1.00000	0.00000	0.000146000
+256.500	270.000	1.65000	1.00000	0.00000	0.000146000
+270.000	286.500	-1.35000	1.00000	0.00000	0.000146000
+286.500	300.000	1.65000	1.00000	0.00000	0.000146000
+300.000	316.500	-1.35000	1.00000	0.00000	0.000146000
+316.500	330.000	1.65000	1.00000	0.00000	0.000146000
+330.000	346.500	-1.35000	1.00000	0.00000	0.000146000
+346.500	360.000	1.65000	1.00000	0.00000	0.000146000

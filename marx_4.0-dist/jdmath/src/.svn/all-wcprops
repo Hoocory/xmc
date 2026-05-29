@@ -1,0 +1,275 @@
+K 25
+svn:wc:ra_dav:version-url
+V 49
+/svn/xmc/!svn/ver/25/xmc/marx_4.0-dist/jdmath/src
+END
+Makefile.in
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/Makefile.in
+END
+config.hin
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/config.hin
+END
+dgelim.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/dgelim.c
+END
+init.c
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/init.c
+END
+fftn-inc.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/fftn-inc.c
+END
+complex.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/complex.c
+END
+bisect.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/bisect.c
+END
+config.h
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/config.h
+END
+_jdmath.h
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/_jdmath.h
+END
+bdata.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/bdata.c
+END
+erf.c
+K 25
+svn:wc:ra_dav:version-url
+V 54
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/erf.c
+END
+binaryio.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/binaryio.c
+END
+dreadcol.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/dreadcol.c
+END
+freadcol.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/freadcol.c
+END
+simplex.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/simplex.c
+END
+gamma.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/gamma.c
+END
+sysconf.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/23/xmc/marx_4.0-dist/jdmath/src/sysconf.c
+END
+dinterpo.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/dinterpo.c
+END
+finterpo.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/finterpo.c
+END
+gaussrnd.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/gaussrnd.c
+END
+loggrid.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/loggrid.c
+END
+sysconf.h
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/sysconf.h
+END
+dsort.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/dsort.c
+END
+machar.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/machar.c
+END
+crout.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/crout.c
+END
+romberg.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/romberg.c
+END
+fsort.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/fsort.c
+END
+rotate.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/rotate.c
+END
+polyint.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/polyint.c
+END
+vector.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/vector.c
+END
+qroot.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/qroot.c
+END
+levmrq.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/levmrq.c
+END
+hist.c
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/hist.c
+END
+jdmath.h
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/jdmath.h
+END
+nan.c
+K 25
+svn:wc:ra_dav:version-url
+V 54
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/nan.c
+END
+oromberg.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/oromberg.c
+END
+modules.lis
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/modules.lis
+END
+random.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/random.c
+END
+bilinear.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/bilinear.c
+END
+dblas.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/dblas.c
+END
+gnuplot.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/gnuplot.c
+END
+dynmem.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/dynmem.c
+END
+misc.c
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/misc.c
+END
+gaussj.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/gaussj.c
+END
+fftn.c
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/src/fftn.c
+END

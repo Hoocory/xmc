@@ -1,0 +1,6 @@
+Files here include:
+
+   marx.tex:   DRAFT introduction to MARX
+   dump.txt:   format of marx binary file output
+   hrma.txt:   information about HRMA
+   parms.txt:  derived from ../par/marx.par via mkparm.sl

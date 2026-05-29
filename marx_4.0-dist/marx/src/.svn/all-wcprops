@@ -1,0 +1,137 @@
+K 25
+svn:wc:ra_dav:version-url
+V 47
+/svn/xmc/!svn/ver/17/xmc/marx_4.0-dist/marx/src
+END
+pileup.c
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/pileup.c
+END
+testmarx.sh
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/testmarx.sh
+END
+marxcat.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/marxcat.c
+END
+henke.h
+K 25
+svn:wc:ra_dav:version-url
+V 54
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/henke.h
+END
+Makefile.in
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/Makefile.in
+END
+dumpwfold.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/dumpwfold.c
+END
+geff.c
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/geff.c
+END
+marx.c
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/marx.c
+END
+config.h
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/config.h
+END
+marxasp.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/marxasp.c
+END
+marx2fits.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/marx2fits.c
+END
+acis-qe.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/acis-qe.c
+END
+rfl.c
+K 25
+svn:wc:ra_dav:version-url
+V 52
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/rfl.c
+END
+marx2dpde.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/marx2dpde.c
+END
+marx2img.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/marx2img.c
+END
+detinfo.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/detinfo.c
+END
+acissim.c
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/acissim.c
+END
+henke.c
+K 25
+svn:wc:ra_dav:version-url
+V 54
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/henke.c
+END
+sky2chip.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/sky2chip.c
+END
+geffdump.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/geffdump.c
+END
+bestfocus.c
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/bestfocus.c
+END
+acissim.h
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/marx/src/acissim.h
+END

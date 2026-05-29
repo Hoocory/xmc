@@ -1,0 +1,645 @@
+#!/bin/tcsh
+#
+# Configure script - makes text file "setup" which is sourced by xmc 
+#   executable script 
+#
+# History:
+# 	May 2004	Version 1.0 JRP
+#	June 2004	Adapted for linux etc PJM
+#       October 2015    Updated for linux and to include searching of 
+#                       nearby directories (in case not in ~/ or usual
+#                       system directories) KAF
+#       April 2017      Updated to allow keeping an existing setup file KAF
+
+echo "Configure script for xmc - writing setup file"
+
+set writesetup='y'
+set setupfile='setup.tmp'
+if ( -e setup ) then 
+#    set writesetup=""
+    echo -n "Write new setup file? (y/n): "
+    set writesetup=$<
+    # Quote tcsh variable comparisons so empty replies do not become syntax errors.
+    if ( "$writesetup" == 'y' ) then
+	echo 'Overwriting existing setup file.'
+    else if ( "$writesetup" == 'n' ) then
+	echo 'Keeping existing setup file.'
+	source setup
+	set DATADIR=$XMCDATADIR
+    else
+	echo 'Unrecognized response; generating a new setup file.'
+	set writesetup='y'
+    endif
+endif  
+
+if ( ( "$writesetup" == 'n' ) && ( ! -e setup ) ) then
+    echo 'Warning: setup does not exist; generating a new setup file.'
+    set writesetup='y'
+endif
+
+if ( "$writesetup" == 'y' ) then
+    # Write to a temporary file first so a failed configure does not destroy a working setup.
+    if ( -e "$setupfile" ) then
+	/bin/rm -f "$setupfile"
+    endif
+endif
+
+set UNAME=`uname`
+echo "Operating sytem: "${UNAME}
+
+set CC=gcc
+set local='/lib'
+set LEXTRA1=
+set LEXTRA2=
+set LEXTRA3=
+set LEXTRA4=
+set LF1=
+
+if ( "$UNAME" == 'Darwin')  then 
+    set local='/sw'
+    set CC=gcc
+    # AquaTerm is optional on modern macOS; keep X11 PGPLOT as the default fallback.
+    set aquaterm_lib=""
+    set aquaterm_lib=`find /opt/homebrew /usr/local /opt/X11 /sw -name "libaquaterm.dylib" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1`
+    if ( "$aquaterm_lib" == "" ) then
+	set aquaterm_lib=`find /opt/homebrew /usr/local /opt/X11 /sw -name "libaquaterm.a" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1`
+    endif
+    if ( "$aquaterm_lib" != "" ) then
+	set LEXTRA1='-laquaterm' 
+	set LEXTRA2='-Wl,-framework'
+	set LEXTRA3='-Wl,Foundation'
+	set LEXTRA4=''
+    else
+	set LEXTRA1=''
+	set LEXTRA2=''
+	set LEXTRA3=''
+	set LEXTRA4=''
+	echo "Warning: AquaTerm not found. Continuing with X11 PGPLOT backend only."
+    endif
+    set LF1='-noprebind'
+endif
+if ( "$UNAME" == 'SunOS' ) then
+    set local='/lib'
+    set CC=gcc
+    set LEXTRA1='-lsocket'
+    set LEXTRA2='-lnsl'
+    set LEXTRA3='-ltermcap'
+endif
+if ( "$UNAME" == 'Linux' ) then
+    set local='/lib'
+    set CC=gcc
+    set LEXTRA1='-lcurses'
+endif
+
+# Preserve a user-selected Fortran compiler, otherwise prefer modern gfortran over legacy g95.
+set fc_env=""
+if ( $?FC ) then
+    set fc_env="$FC"
+endif
+if ( "$fc_env" != "" ) then
+    set FC="$fc_env"
+else
+    which gfortran >& /dev/null
+    if ( "$status" == "0" ) then
+	set FC=gfortran
+    else
+	which g95 >& /dev/null
+	if ( "$status" == "0" ) then
+	    set FC=g95
+	else
+	    echo "Error: Fortran compiler required. Set FC or install gfortran."
+	    exit 1
+	endif
+    endif
+endif
+
+# Keep base C/Fortran flags fixed, but add only warning suppressions accepted by this CC.
+set base_cflags="-fpic -g -W -Dg77Fortran=1 -std=gnu89"
+set cflags="$base_cflags"
+set fflags="-fpic -g -Dg77Fortran=1 -std=legacy -fallow-argument-mismatch"
+set cflag_probe=".configure_cflag_test.c"
+set cflag_obj=".configure_cflag_test.o"
+set cflag_err=".configure_cflag_test.err"
+echo "int main(void) { int xmc_unused_probe; return 0; }" >! "$cflag_probe"
+foreach cflag ( -Wno-error=implicit-function-declaration -Wno-implicit-function-declaration -Wno-error=return-mismatch -Wno-return-mismatch )
+    $CC $base_cflags -Wunused-variable $cflag -c "$cflag_probe" -o "$cflag_obj" >& "$cflag_err"
+    set cflag_status=$status
+    grep -E "unrecognized command-line option|unknown warning option|no option|not supported" "$cflag_err" >& /dev/null
+    set cflag_bad=$status
+    if ( ( "$cflag_status" == "0" ) && ( "$cflag_bad" != "0" ) ) then
+	set cflags="$cflags $cflag"
+	echo "Compiler supports optional C flag: $cflag"
+    else
+	echo "Compiler does not support optional C flag: $cflag"
+    endif
+end
+/bin/rm -f "$cflag_probe" "$cflag_obj" "$cflag_err"
+echo "Using CFLAGS: $cflags"
+echo "Using FFLAGS: $fflags"
+
+set neighborhood='../../../'
+
+### Begin write setup file
+if ( "$writesetup" == 'y' ) then
+
+echo 'setenv CC '${CC} >> "$setupfile"
+echo 'setenv FC '${FC} >> "$setupfile"
+echo "$cflags" | awk '{print "setenv CFLAGS \""$0"\""}' >> "$setupfile"
+echo "$fflags" | awk '{print "setenv FFLAGS \""$0"\""}' >> "$setupfile"
+echo 'setenv LEXTRA1 '${LEXTRA1} >> "$setupfile"
+echo 'setenv LEXTRA2 '${LEXTRA2} >> "$setupfile"
+echo 'setenv LEXTRA3 '${LEXTRA3} >> "$setupfile"
+echo 'setenv LEXTRA4 '${LEXTRA4} >> "$setupfile"
+
+pwd | awk '{print "setenv XMCDIR "$0"/"}' >> "$setupfile"
+pwd | awk '{print "Setting XMC directory to: "$0}'
+
+set external_dir=$cwd/external
+set calb_dir=$cwd/xmc_calb
+set output_dir=$cwd/output
+echo $external_dir | awk '{print "setenv XMC_EXTERNAL_DIR "$0}' >> "$setupfile"
+echo $calb_dir | awk '{print "setenv XMC_CALB_DIR "$0}' >> "$setupfile"
+echo '# Default generated XMC run products to the project output directory.' >> "$setupfile"
+echo 'setenv XMC_OUTPUT_DIR "${XMCDIR}output"' >> "$setupfile"
+echo 'if ( ! -d "$XMC_OUTPUT_DIR" ) then' >> "$setupfile"
+echo '  mkdir -p "$XMC_OUTPUT_DIR"' >> "$setupfile"
+echo 'endif' >> "$setupfile"
+if ( ! -d "$output_dir" ) then
+    mkdir -p "$output_dir"
+endif
+
+set dir="~"
+
+HEADAS:
+set string = ""
+
+#set string=`find $dir /usr $local $neighborhood -name "headas-init.csh" |& grep -v "ermission denied" | grep -v BUILD | grep -v BLD | grep -v Xspec | grep -v tcltk | grep -v lib | grep -v swift | grep -v suzaku | grep -v integral | grep -v nustar | tail -1 | sed -e "s/headas-init.csh//"`
+#if ( "$string" == "" ) then
+#  echo -n "Enter path to headas-init.csh: "
+#  set dir=$<
+#  goto HEADAS
+#endif
+
+#set string=`find $dir /usr $dir $local / -path "*heasoft-6.15.1*headas-init.csh" |& grep -v "ermission denied" | grep -v BUILD | grep -v BLD | grep -v Xspec | grep -v tcltk | grep -v swift | grep -v suzaku | grep -v integral | grep -v nustar | tail -1 | sed -e "s/headas-init.csh//"`
+#if ( "$string" == "" ) then
+#  echo -n "Enter absolute path to heasoft-6.15.1/<arch>/headas-init.csh: "
+#  set dir=$<
+#  goto HEADAS
+#endif
+
+# Accept any installed HEASoft version; modern installs still put headas-init.csh under the arch directory.
+if ( -d "$external_dir" ) then
+  # tcsh cannot use Bourne 2>/dev/null directly; filter find stderr so it never becomes a setup value.
+  set string=`find $external_dir -name "headas-init.csh" |& grep -v "^find:" | grep -v "/BUILD_DIR/" | grep -v "/BLD/" | grep -v "/Xspec/" | grep -v "/tcltk/" | grep -v "/swift/" | grep -v "/suzaku/" | grep -v "/integral/" | grep -v "/nustar/" | tail -1 | sed -e "s/headas-init.csh//"`
+endif
+
+if ( "$string" == "" ) then
+#  echo -n "Enter path to headas-init.csh: "
+  echo -n "Enter absolute path to installed HEASoft <arch> directory (expected under external/): "
+  set string=$<
+  if (! -f "$string/headas-init.csh") then
+    goto HEADAS
+  endif
+endif
+
+
+echo $string | awk '{print "setenv HEADAS "$0}' >> "$setupfile"
+echo 'Setting HEADAS directory to : '$string
+echo '# Source HEASoft so setup initializes PATH, PFILES, and platform library paths.' >> "$setupfile"
+echo 'if ( -e "$HEADAS/headas-init.csh" ) then' >> "$setupfile"
+echo '  source "$HEADAS/headas-init.csh"' >> "$setupfile"
+echo 'else' >> "$setupfile"
+echo '  echo "Warning: $HEADAS/headas-init.csh not found; continuing with legacy HEADAS paths."' >> "$setupfile"
+echo 'endif' >> "$setupfile"
+
+# Modern HEASoft installs provide libcfitsio; keep the legacy versioned name only as a fallback.
+set cfitsio_lib=cfitsio
+if ( ( ! -e "$string/lib/libcfitsio.dylib" ) && ( ! -e "$string/lib/libcfitsio.a" ) ) then
+  set cfitsio_path=`find "$string/lib" -name "libcfitsio_*.dylib" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1`
+  if ( "$cfitsio_path" == "" ) then
+    set cfitsio_path=`find "$string/lib" -name "libcfitsio_*.a" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1`
+  endif
+  if ( "$cfitsio_path" != "" ) then
+    set cfitsio_lib=`basename "$cfitsio_path" | sed -e 's/^lib//' -e 's/\.dylib$//' -e 's/\.a$//'`
+  else
+    echo "Warning: CFITSIO library not found under $string/lib; defaulting to -lcfitsio."
+  endif
+endif
+echo 'setenv CFITSIOLIB '$cfitsio_lib >> "$setupfile"
+echo 'Setting CFITSIO library to : '$cfitsio_lib
+
+# Prefer a generic modern CCfits library name, but accept HEASoft's installed versioned name.
+set ccfits_lib=CCfits
+if ( ( ! -e "$string/lib/libCCfits.dylib" ) && ( ! -e "$string/lib/libCCfits.a" ) ) then
+  set ccfits_path=`find "$string/lib" -name "libCCfits_*.dylib" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1`
+  if ( "$ccfits_path" == "" ) then
+    set ccfits_path=`find "$string/lib" -name "libCCfits_*.a" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1`
+  endif
+  if ( "$ccfits_path" != "" ) then
+    set ccfits_lib=`basename "$ccfits_path" | sed -e 's/^lib//' -e 's/\.dylib$//' -e 's/\.a$//'`
+  else
+    echo "Warning: CCfits library not found under $string/lib; defaulting to -lCCfits."
+  endif
+endif
+echo 'setenv CCFITSLIB '$ccfits_lib >> "$setupfile"
+echo 'Setting CCfits library to : '$ccfits_lib
+
+# Detect remaining HEASoft libraries that historically carried versioned link names.
+set cpgplot_lib=cpgplot
+if ( ( ! -e "$string/lib/libcpgplot.dylib" ) && ( ! -e "$string/lib/libcpgplot.a" ) ) then
+  set cpgplot_path=`find "$string/lib" -name "libcpgplot*.dylib" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | grep -v "perl" | tail -1`
+  if ( "$cpgplot_path" == "" ) then
+    set cpgplot_path=`find "$string/lib" -name "libcpgplot*.a" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | grep -v "perl" | tail -1`
+  endif
+  if ( "$cpgplot_path" != "" ) then
+    set cpgplot_lib=`basename "$cpgplot_path" | sed -e 's/^lib//' -e 's/\.dylib$//' -e 's/\.a$//'`
+  else
+    echo "Warning: CPGPLOT library not found under $string/lib; defaulting to -lcpgplot."
+  endif
+endif
+echo 'setenv CPGPLOTLIB '$cpgplot_lib >> "$setupfile"
+echo 'Setting CPGPLOT library to : '$cpgplot_lib
+
+set pgplot_lib=pgplot
+if ( ( ! -e "$string/lib/libpgplot.dylib" ) && ( ! -e "$string/lib/libpgplot.a" ) ) then
+  set pgplot_path=`find "$string/lib" -name "libpgplot*.dylib" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | grep -v "perl" | tail -1`
+  if ( "$pgplot_path" == "" ) then
+    set pgplot_path=`find "$string/lib" -name "libpgplot*.a" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | grep -v "perl" | tail -1`
+  endif
+  if ( "$pgplot_path" != "" ) then
+    set pgplot_lib=`basename "$pgplot_path" | sed -e 's/^lib//' -e 's/\.dylib$//' -e 's/\.a$//'`
+  else
+    echo "Warning: PGPLOT library not found under $string/lib; defaulting to -lpgplot."
+  endif
+endif
+echo 'setenv PGPLOTLIB '$pgplot_lib >> "$setupfile"
+echo 'Setting PGPLOT library to : '$pgplot_lib
+
+set wcs_lib=wcs
+if ( ( ! -e "$string/lib/libwcs.dylib" ) && ( ! -e "$string/lib/libwcs.a" ) ) then
+  set wcs_path=`find "$string/lib" -name "libwcs*.dylib" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1`
+  if ( "$wcs_path" == "" ) then
+    set wcs_path=`find "$string/lib" -name "libwcs*.a" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1`
+  endif
+  if ( "$wcs_path" != "" ) then
+    set wcs_lib=`basename "$wcs_path" | sed -e 's/^lib//' -e 's/\.dylib$//' -e 's/\.a$//'`
+  else
+    echo "Warning: WCS library not found under $string/lib; defaulting to -lwcs."
+  endif
+endif
+echo 'setenv WCSLIB '$wcs_lib >> "$setupfile"
+echo 'Setting WCS library to : '$wcs_lib
+
+set dir="~"
+
+#libpgplot: 
+#set string=`find $dir /usr $local $neighborhood -name "libcpgplot5.2.2.a" |& grep -v "ermission denied" | tail -1 | sed -e "s/libcpgplot5.2.2.a//"`
+#if ( "$string" == "" ) then
+#  echo -n "Enter path to libcpgplot5.2.2.a: "
+#  set dir = $< 
+#  goto libpgplot
+#endif
+#echo $string | awk '{print "setenv PGPLOT_DIR "$0}' >> setup
+echo 'setenv PGPLOT_DIR $HEADAS/bin/' >> "$setupfile"
+
+#cpgplot: 
+#set string=`find $dir /usr $local $neighborhood -name "cpgplot.h" |& grep -v "ermission denied" | tail -1 | sed -e "s/cpgplot.h//"`
+#if ( "$string" == "" ) then
+#  echo -n "Enter path to cpgplot.h: "
+#  set dir = $< 
+#  goto cpgplot
+#endif
+#echo $string | awk '{print "setenv PGPLOT_INC_DIR "$0}' >> setup
+echo 'setenv PGPLOT_INC_DIR $HEADAS/include/' >> "$setupfile"
+
+set dir="~"
+
+#libcfitsio:
+#set string=`find $dir /usr $local $neighborhood -name "libcfitsio.a" |& grep -v "ermission denied" | tail -1 | sed -e "s/libcfitsio.a//"`
+#if ( "$string" == "" ) then
+#  echo -n "Enter path to libcfitsio.a: "
+#  set dir = $< 
+#  goto libcfitsio
+#endif
+#echo $string | awk '{print "setenv CFIODIR "$0}' >> setup
+
+#fitsio:
+#set string=`find $dir /usr $local $neighborhood -name "fitsio.h" |& grep -v "ermission denied" | grep heasoft | tail -1 | sed -e "s/fitsio.h//"`
+#if ( "$string" == "" ) then
+#  echo -n "Enter path to fitsio.h: "
+#  set dir = $< 
+#  goto fitsio
+#endif
+#echo $string | awk '{print "setenv CFIO_INC_DIR "$0}' >> setup
+echo 'setenv CFIO_INC_DIR $HEADAS/include/' >> "$setupfile"
+
+echo 'setenv PGPLOT_RGB $HEADAS/lib/rgb.txt' >> "$setupfile"
+echo 'setenv PGPLOT_FONT $HEADAS/lib/grfont.dat' >> "$setupfile"
+
+set dir="~"
+
+malloc:
+if ( "$UNAME" == 'Darwin' ) then
+  # Avoid searching the whole home directory on macOS; unrelated fake libc headers can be found there.
+  set string=`find /usr/include /opt/homebrew/include /usr/local/include $local -name "malloc.h" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | sed -e "s/malloc.h//" | tail -1`
+else
+  set string=`find /usr/include $dir $local -name "malloc.h" |& grep -v "^find:" | grep -v "ermission denied" | sed -e "s/malloc.h//" | tail -1`
+endif
+if ( "$string" == "" ) then
+  if ( "$UNAME" == 'Darwin' ) then
+    # Modern macOS may not provide legacy malloc.h; keep setup sourceable and let compile flags decide.
+    echo "Warning: malloc.h not found. Continuing without explicit MALLOC_INC_DIR."
+  else
+    echo -n "Enter path to malloc.h: "
+    set dir = $< 
+    goto malloc
+  endif
+endif
+echo $string | awk '{print "setenv MALLOC_INC_DIR "$0}' >> "$setupfile"
+echo 'Setting MALLOC_INC_DIR to : '$string
+
+set dir="~"
+
+x11:
+# macOS uses .dylib; keep the original .so search for Linux and other legacy platforms.
+if ( "$UNAME" == 'Darwin' ) then
+  set string=`find $dir /usr /opt/homebrew /usr/local /opt/X11 $local -name "libX11.dylib" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1 | sed -e "s/libX11.dylib//"`
+  if ( "$string" == "" ) then
+    set string=`find $dir /usr /opt/homebrew /usr/local /opt/X11 $local -name "libX11.so" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1 | sed -e "s/libX11.so//"`
+  endif
+else
+  set string=`find $dir /usr $local -name "libX11.so" |& grep -v "^find:" | grep -v "ermission denied" | tail -1 | sed -e "s/libX11.so//"`
+endif
+if ( "$string" == "" ) then
+  if ( "$UNAME" == 'Darwin' ) then
+    # X11 is optional for configuring on modern macOS; allow HEASoft builds without XQuartz.
+    echo "Warning: libX11 not found. Continuing without explicit X11DIR."
+  else
+    echo -n "Enter path to libX11.so: "
+    set dir = $< 
+    goto x11
+  endif
+endif
+echo $string | awk '{print "setenv X11DIR "$0}' >> "$setupfile"
+echo 'Setting X11DIR to : '$string
+
+set dir="~"
+
+readline:
+# macOS uses .dylib; keep the original .so search for Linux and other legacy platforms.
+if ( "$UNAME" == 'Darwin' ) then
+  set string=`find $dir /usr /opt/homebrew /usr/local /opt/X11 $local -name "libreadline.dylib" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1 | sed -e "s/libreadline.dylib//"`
+  if ( "$string" == "" ) then
+    set string=`find $dir /usr /opt/homebrew /usr/local /opt/X11 $local -name "libreadline.so" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" | tail -1 |  sed -e "s/libreadline.so//"`
+  endif
+else
+  set string=`find $dir /usr $local -name "libreadline.so" |& grep -v "^find:" | grep -v "ermission denied" | tail -1 |  sed -e "s/libreadline.so//"`
+endif
+if ( "$string" == "" ) then
+  if ( "$UNAME" == 'Darwin' ) then
+    # readline may be provided by HEASoft or the compiler defaults on macOS, so do not block configure.
+    echo "Warning: libreadline not found. Continuing without explicit READLINEDIR."
+  else
+    echo -n "Enter path to libreadline.so: "
+    set dir = $< 
+    goto readline
+  endif
+endif
+echo $string | awk '{print "setenv READLINEDIR "$0}' >> "$setupfile"
+echo 'Setting READLINEDIR to : '$string
+
+set dir="~"
+
+png:
+# macOS uses .dylib; keep the original .so search for Linux and other legacy platforms.
+if ( "$UNAME" == 'Darwin' ) then
+  set string=`find $dir /usr /opt/homebrew /usr/local /opt/X11 $local -name "libpng.dylib" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" |  tail -1 | sed -e "s/libpng.dylib//"`
+  if ( "$string" == "" ) then
+    set string=`find $dir /usr /opt/homebrew /usr/local /opt/X11 $local -name "libpng.so" |& grep -v "^find:" | grep -v "ermission denied" | grep -v "No such file" |  tail -1 | sed -e "s/libpng.so//"`
+  endif
+else
+  set string=`find $dir /usr $local -name "libpng.so" |& grep -v "^find:" | grep -v "ermission denied" |  tail -1 | sed -e "s/libpng.so//"`
+endif
+if ( "$string" == "" ) then
+  if ( "$UNAME" == 'Darwin' ) then
+    # libpng is not always exposed as a standalone directory on modern macOS.
+    echo "Warning: libpng not found. Continuing without explicit PNGDIR."
+  else
+    echo -n "Enter path to libpng.so: "
+    set dir = $< 
+    goto png
+  endif
+endif
+echo $string | awk '{print "setenv PNGDIR "$0}' >> "$setupfile"
+echo 'Setting PNGDIR to : '$string
+
+set dir="~"
+
+#gfort:
+#set string=`find $dir /usr $local -name "libpng.so" |& grep -v "ermission denied" |  tail -1 | sed -e "s/libpng.so//"`
+#if ( "$string" == "" ) then
+#  echo -n "Enter path to libpng.so: "
+#  set dir = $< 
+#  goto gfort
+#endif
+#echo $string | awk '{print "setenv PNGDIR "$0}' >> setup
+
+#set dir="~"
+
+#XSFunctions:
+#set string=`find $dir /usr $local $neighborhood -name "libXSFunctions.so" |& grep -v "ermission denied" | grep -v Xspec | tail -1 | sed -e "s/libXSFunctions.so//"`
+#if ( "$string" == "" ) then
+#  echo -n "Enter path to libXSFunctions.so: "
+#  set dir = $< 
+#  goto XSFunctions
+#endif
+#echo $string | awk '{print "setenv XSFUNC "$0}' >> setup
+#echo $string | awk '{print "setenv DYLD_LIBRARY_PATH "$0}' >> setup
+echo 'setenv XSFUNC $HEADAS/lib/' >> "$setupfile"
+echo 'if ( "$READLINEDIR" != "" ) then' >> "$setupfile"
+echo '  setenv DYLD_LIBRARY_PATH ${READLINEDIR}:$HEADAS/lib/' >> "$setupfile"
+echo 'else' >> "$setupfile"
+echo '  setenv DYLD_LIBRARY_PATH $HEADAS/lib/' >> "$setupfile"
+echo 'endif' >> "$setupfile"
+
+set dir="~"
+
+xmcdata:
+
+if ( -e "${calb_dir}/rgs1_response.fit" ) then
+  set string=$calb_dir
+else if ( -e "${calb_dir}" ) then
+  echo "xmc_calb exists but does not contain rgs1_response.fit. Sort this out and reconfigure."
+  goto finish
+else if ( -e xmc_data/rgs1_response.fit ) then
+  set string=$cwd/xmc_data
+else
+  set string=`find $dir -name "rgs1_response.fit" |& grep -v "^find:" | grep -v "ermission denied" | tail -1 | sed -e "s/rgs1_response.fit//"`
+  if ( "$string" == "" ) then
+    echo -n "Enter full path to xmc_calb directory containing rgs1_response.fit: "
+    set string=$<
+    if (! -e "$string/rgs1_response.fit") then
+      goto xmcdata
+    endif
+  endif
+  if (! -e xmc_calb ) then
+    ln -s $string xmc_calb
+    set string=$cwd/xmc_calb
+  endif
+endif
+
+if (! -e "$string/spectral/xspec/manager") then
+  echo "Warning: expected XSPEC model data under $string/spectral/xspec/manager."
+endif
+
+if (! -e "$string/data") then
+  echo "Warning: expected ACIS calibration data under $string/data."
+endif
+
+echo $string | awk '{print "setenv XMC_CALB_DIR "$0}' >> "$setupfile"
+
+if (! -e "$string/rgs1_response.fit") then
+    echo "Could not find rgs1_response.fit in $string."
+    goto xmcdata
+endif
+  
+echo $string | awk '{print "setenv XMCDATADIR "$0}' >> "$setupfile"
+echo $string | awk '{print "setenv RESPONSE_DIR "$0}' >> "$setupfile"
+echo $string | awk '{print "setenv XMCDATADIR2 "$0"/data"}' >> "$setupfile"
+if ( -e tempfile ) then 
+  rm tempfile
+endif
+echo $string  | awk '{print "set DATADIR="$0}' >> tempfile
+source tempfile
+rm tempfile
+
+marx:
+pwd | awk '{print "setenv MARXLIBDIR "$0"/marx_4.0-dist/lib/"}' >> "$setupfile"
+
+echo 'setenv RGS_PHREBIN 24' >> "$setupfile"
+echo 'setenv RGS_BETAREBIN 3' >> "$setupfile"
+echo 'setenv RGS_YREBIN 3' >> "$setupfile"
+echo 'setenv CHANDRA_PHREBIN 24' >> "$setupfile"
+echo 'setenv CHANDRA_BETAREBIN 2' >> "$setupfile"
+echo 'setenv CHANDRA_YREBIN 2' >> "$setupfile"
+echo 'setenv MAXPHOTONS 40000000' >> "$setupfile"
+echo 'setenv PGPLOT_DEV /XWINDOW' >> "$setupfile"
+echo 'setenv CPGPLOT_DEV /XWINDOW' >> "$setupfile"
+pwd | awk '{print "setenv XANADU "$0"/xspec/"}' >> "$setupfile"
+
+echo $string | awk '{print "setenv XSPEC_MDATA_DIR "$0"/spectral/xspec/manager/"}' >> "$setupfile"
+
+endif
+### end write setup file
+
+chdir xspec
+if ( -l spectral ) then
+  rm spectral
+else if ( -e spectral ) then
+  rm spectral
+endif
+ln -s ${DATADIR}/spectral spectral
+chdir ..
+
+### Continue write setup file
+if ( "$writesetup" == 'y' ) then
+
+pwd | awk '{print "setenv LMODDIR "$0"/xspec/src/spectral/xspec/src/functions"}' >> "$setupfile"
+
+endif
+### end write setup file
+
+#xmc script
+
+if ( -e xmc ) then 
+  rm xmc
+endif
+echo "#\!/bin/csh -f" >> xmc
+echo "#xmc: generated automatically by configure." >> xmc
+pwd | awk '{print "source "$0"/setup"}' >> xmc
+pwd | awk '{print "setenv LD_LIBRARY_PATH $HEADAS/lib"}' >> xmc
+pwd | awk '{print $0"/bin/xmc"}' >> xmc
+chmod +x xmc
+echo 'Run xmc with "xmc"'
+
+#xmc local script
+
+if ( -e xmcl ) then 
+  rm xmcl 
+endif
+echo "#\!/bin/csh -f" >> xmcl
+echo "#xmcl: generated automatically by configure." >> xmcl
+pwd | awk '{print "source "$0"/setup"}' >> xmcl
+pwd | awk '{print $0"/bin/xmc"}' >> xmcl
+chmod +x xmcl
+echo 'Run xmc (development version) with "xmcl"'
+
+#mpi compiler?
+
+set dir="~"
+
+mpi:
+
+if ( -e model_fit/mpiexists.h ) then 
+  rm model_fit/mpiexists.h
+endif
+
+#set string=`find $dir /usr $local -name "mpicc" |& grep -v "ermission denied"`
+set string = ""
+if ( "$string" == "" ) then
+  echo -n "Enter path to mpi compiler (0 for no availablity): "
+  set dir = $< 
+  if ( "$dir" == "0" ) then
+    echo 'Using standard compilers'
+    touch model_fit/mpiexists.h
+    goto directories
+#  else
+#    goto mpi
+  endif  
+endif
+
+echo 'Using mpi compilers:'
+echo '#define MPI 1' >> model_fit/mpiexists.h
+if ( "$writesetup" == 'y' ) then
+echo 'setenv CC '$dir'/mpicc' >> "$setupfile"
+endif
+echo 'setenv CC '$dir'/mpicc' 
+if ( "$writesetup" == 'y' ) then
+echo 'setenv FC '$dir'/mpif77' >> "$setupfile"
+endif
+echo 'setenv FC '$dir'/mpif77'
+
+directories:
+
+if ( "$writesetup" == 'y' ) then
+  if ( -e "$setupfile" ) then
+    /bin/mv -f "$setupfile" setup
+  else
+    echo 'Warning: setup was not generated; leaving any existing setup unchanged.'
+  endif
+endif
+
+# Regenerate compiler flag assignments so Makefile matches this machine's compiler.
+if ( -e Makefile ) then
+  set makefile_tmp="Makefile.tmp"
+  awk -v cflags="$cflags" -v fflags="$fflags" '{if ($0 ~ /^CFLAGS[ \t]*=/) print "CFLAGS=         " cflags; else if ($0 ~ /^FFLAGS[ \t]*=/) print "FFLAGS=\t\t" fflags; else print $0}' Makefile >! "$makefile_tmp"
+  if ( "$status" == "0" ) then
+    /bin/mv -f "$makefile_tmp" Makefile
+  else
+    echo "Warning: failed to update Makefile compiler flags."
+    /bin/rm -f "$makefile_tmp"
+  endif
+endif
+
+if ( -e bin ) then 
+  /bin/rm -r bin
+endif
+mkdir bin
+if ( -e lib ) then 
+  /bin/rm -r lib
+endif
+mkdir lib
+
+echo '...Configuration complete.'
+
+finish:

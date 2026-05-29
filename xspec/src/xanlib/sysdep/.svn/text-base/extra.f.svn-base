@@ -1,0 +1,336 @@
+      SUBROUTINE LOCASE(CBUF)
+      CHARACTER CBUF*(*)
+C---
+C Converts CBUF to lower case.
+C---
+C CBUF    I/O  The character array to convert to lower case
+C---
+      INTEGER   I, ITMP
+C---
+      DO 120 I=1,LEN(CBUF)
+         ITMP=ICHAR(CBUF(I:I))
+         IF(ITMP.GT.64 .AND. ITMP.LT.91) CBUF(I:I)=CHAR(ITMP+32)
+  120 CONTINUE
+      RETURN
+      END
+
+C*********
+      SUBROUTINE PTEND(CDISK, CDIR, CFILE)
+      CHARACTER CDISK*(*), CDIR*(*), CFILE*(*)
+C---
+C Prefix exTENsion.  Add 'prefix' to file name. Does automatic
+C translation of environment variable as "disk".
+C---
+C CDISK     I    The disk name
+C CDIR      I    The directory name
+C CFILE     I/O  The file name
+C---
+C  2-Aug-1988 - [AFT]
+C  23-Sep-1990 [KAA] added TRLOG check.
+C---
+      INTEGER   LENACT
+      INTEGER   I, LDISK, LDIR, LFILE, LOUT, LTMP
+      CHARACTER*256 CTMP, CTMP2
+C---
+C- Check for an environment variable as the disk. If none found
+C- then also tries lowercase and uppercase versions.
+      CTMP2 = CDISK
+      LDISK=LENACT(CDISK)-1
+      CALL TRLOG(CTMP2(2:LDISK+1), LDISK, CTMP, LTMP)
+      IF (LTMP.EQ.0) THEN
+         CALL UPC(CTMP2)
+         CALL TRLOG(CTMP2(2:LDISK+1), LDISK, CTMP, LTMP)
+      ENDIF
+      IF (LTMP.EQ.0) THEN
+         CALL LOCASE(CTMP2)
+         CALL TRLOG(CTMP2(2:LDISK+1), LDISK, CTMP, LTMP)
+      ENDIF
+C---
+C- Check that created filename will not overrun buffer.
+      IF(LTMP.GT.0) THEN
+         LDISK=LTMP+1
+      ELSE
+         LDISK=LENACT(CDISK)+2
+      ENDIF
+      LDIR =LENACT(CDIR)+1
+      LFILE=LENACT(CFILE)
+      LOUT=LDISK+LDIR+LFILE
+      IF(LOUT.GT.LEN(CFILE)) THEN
+         WRITE(*,*) 'PTEND error, not enough room to create filename.'
+         RETURN
+      END IF
+C---
+C- Move characters in CFILE
+      DO 170 I=0,LFILE-1
+        CFILE(LOUT-I:LOUT-I)=CFILE(LFILE-I:LFILE-I)
+  170 CONTINUE
+C---
+C- Finish the job
+      IF(LTMP.GT.0) THEN
+         CFILE(1:LDISK)=CTMP(:LTMP)//'/'
+      ELSE
+         CFILE(1:LDISK)='/'//CDISK(:LDISK-2)//'/'
+      ENDIF
+      CFILE(LDISK+1:LDISK+LDIR)=CDIR(:LDIR-1)//'/'
+      RETURN
+      END
+C*********
+
+C*********
+      SUBROUTINE TRLOG(CBUF, LBUF, CRET, LRET)
+      CHARACTER CBUF*(*), CRET*(*)
+      INTEGER   LBUF, LRET
+C---
+C Translate the logical name CBUF(:LBUF) to return CRET(:LRET)
+C---
+C CBUF    I    The string to translate
+C LBUF    I    The number of valid characters in CBUF (can be zero)
+C CRET      O  The translated string
+C LRET      O  The number of valid characters in CRET (can be zero)
+C---
+      INTEGER   LENACT
+C---
+      CALL GETENV(CBUF(:LBUF),CRET)
+      LRET=LENACT(CRET)
+      RETURN
+      END
+C*********
+      SUBROUTINE UPC(CSTR)
+      CHARACTER CSTR*(*)
+C---
+C Converts character array in CSTR to upper case.
+C---
+C CSTR    I/O  The string to convert to upper case
+C---
+      INTEGER   I, ICSTR
+C---
+      DO 120 I= 1, LEN(CSTR)
+         ICSTR= ICHAR(CSTR(I:I))
+         IF(ICSTR.GT.96 .AND. ICSTR.LT.123) CSTR(I:I)= CHAR(ICSTR-32)
+  120 CONTINUE
+      RETURN
+      END
+
+      SUBROUTINE OPENWR(LUN,CFILE,CSTAT,CACC,CAR,LRECL,IREAD,IER)
+      CHARACTER CFILE*(*), CSTAT*(*), CACC*(*), CAR*(*)
+      INTEGER   LUN, LRECL, IREAD, IER
+C---
+C Wrapup routine for the Fortran OPEN statement.  This version will
+C force the filename to be case insensitive, UNLESS the the first
+C character of CFILE is a backslash.  If the first character is a
+C backslash, then it should not be considered part of the filename
+C on any system.
+C   CFILE can be of the form 'disk,dir/sub,file' in which case, OPENWR
+C will create 3 strings and call PTEND to construct the (system-
+C dependent) file name.  This provides a system independent way
+C to specify file names.
+C---
+C LUN     I    The logical unit number to be opened
+C CFILE   I/O  The name of the file
+C CSTAT   I    ='OLD', 'NEW' or 'UNKNOWN'
+C CACC    I    ='D' for direct access, 'U' for unformatted, 'E' for append
+C CAR     I    Carriage control, 'L' for 'LIST' or 'F'
+C LRECL   I    Record length (required for direct access files)
+C IREAD   I    <>0 for READONLY, SHARED
+C IER       O  <>0 if file not opened
+C---
+      INTEGER   LENACT
+C
+      CHARACTER CTMP*255
+      CHARACTER CDISK*255, CDIR*255
+      CHARACTER CACTION*8
+      CHARACTER CDUM
+      INTEGER   ICCASE, IFILE, IOS, IS, KP, LFILE, LTMP
+C---
+   11 FORMAT(A)
+C---
+      LFILE=LENACT(CFILE)
+C---
+C Special treatment for terminal device.
+C---
+      IF(LFILE.EQ.0) THEN
+C Needs additional check to prevent trashing a terminal
+         IF(CAR(1:1).EQ.'L'.OR.CAR(1:1).EQ.'l') THEN
+            OPEN(UNIT=LUN, FILE='/dev/tty', STATUS='OLD',
+     :        IOSTAT=IOS)
+            GOTO 140
+         END IF
+      END IF
+C---
+C Sort out file type.
+C  0 = sequential access, formatted         " " only
+C  1 = direct access => unformatted           "D" + anything
+C  2 = sequential access, unformatted         "U" only
+C  3 = sequential access, formatted, append   "E" only
+C  4 = sequential access, unformatted, append "UE" only
+C  5 = direct access, formatted               "DF' only
+C
+      CTMP=CACC
+      CALL UPC(CTMP)
+      IF(INDEX(CTMP,'D').NE.0 .AND. INDEX(CTMP,'F').EQ.0) THEN
+         IFILE=1
+      ELSE IF(INDEX(CTMP,'D').NE.0 .AND. INDEX(CTMP,'F').NE.0) THEN
+         IFILE=5
+      ELSE IF(INDEX(CTMP,'U').NE.0 .AND. INDEX(CTMP,'E').NE.0) THEN
+         IFILE=4
+      ELSE IF(INDEX(CTMP,'U').NE.0) THEN
+         IFILE=2
+      ELSE IF(INDEX(CTMP,'E').NE.0) THEN
+         IFILE=3
+      ELSE
+         IFILE=0
+      END IF
+C---
+C Check for a "+" as the first character of the first name in which case
+C force an append
+      IF(CFILE(1:1) .EQ. '+') THEN
+         IF(IFILE.EQ.0) IFILE=3
+         IF(IFILE.EQ.2) IFILE=4
+         CFILE=CFILE(2:)
+         LFILE=LFILE-1
+      END IF
+C
+      KP=0
+      CALL ALF(CFILE, LFILE, KP, CTMP, LTMP)
+      IS=1
+      ICCASE=0
+      IF(LTMP.LT.LFILE) THEN
+C Discovered a 'system independent' file specification.  Decode.
+         CDISK=CTMP
+         CALL ALF(CFILE, LFILE, KP, CTMP, LTMP)
+         CDIR=CTMP
+         CALL ALF(CFILE, LFILE, KP, CTMP, LTMP)
+         CFILE=CTMP
+         CALL PTEND(CDISK, CDIR, CFILE)
+         LFILE=LENACT(CFILE)
+      ELSE
+         IF(CFILE(1:1).EQ.CHAR(92)) THEN
+C If first chacter is a backslash, then ignore it (and possible case conv.)
+            IS=2
+         ELSE
+            IF(CSTAT(1:1).EQ.'N' .OR. CSTAT(1:1).EQ.'n') THEN
+C New files should be created in single case
+               CALL CONC(CFILE)
+            ELSE
+C Old files can either be mixed case or single case
+               ICCASE=1
+            END IF
+         END IF
+      END IF
+C---
+  130 CONTINUE
+      IF(IREAD.EQ.0) THEN
+C- Read/Write
+         CACTION='BOTH'
+      ELSE
+C- READONLY
+         CACTION='READ'
+      END IF
+C---
+      IF(IFILE.EQ.1) THEN
+         OPEN(UNIT=LUN, FILE=CFILE(IS:LFILE), STATUS=CSTAT,
+     :    ACCESS='DIRECT', RECL=LRECL, 
+     :    IOSTAT=IOS)
+      ELSE IF(IFILE.EQ.2) THEN
+         OPEN(UNIT=LUN, FILE=CFILE(IS:LFILE), STATUS=CSTAT,
+     :    FORM='UNFORMATTED',
+     :    IOSTAT=IOS)
+      ELSE IF(IFILE.EQ.3) THEN
+         OPEN(UNIT=LUN, FILE=CFILE(IS:LFILE), STATUS=CSTAT,
+     :    IOSTAT=IOS)
+c>>> MJT -- Move to end of file
+1        continue
+         read(lun,'()',end=2)
+         go to 1
+2        continue
+      ELSE IF(IFILE.EQ.4) THEN
+         OPEN(UNIT=LUN, FILE=CFILE(IS:LFILE), STATUS=CSTAT,
+     :    FORM='UNFORMATTED',
+     :    IOSTAT=IOS)
+c>>> MJT -- Move to end of file
+3        continue
+         read(lun,'()',end=4)
+         go to 3
+4        continue
+c MJT 30July96 adding explicit ifile=5 condition!
+      ELSE IF(IFILE.EQ.5) THEN
+         OPEN(UNIT=LUN, FILE=CFILE(IS:LFILE), STATUS=CSTAT,
+     :    ACCESS='DIRECT', RECL=LRECL, FORM='FORMATTED',
+     :    IOSTAT=IOS)
+      ELSE
+         OPEN(UNIT=LUN, FILE=CFILE(IS:LFILE), STATUS=CSTAT,
+     :    IOSTAT=IOS)
+      END IF
+C
+  140 IF(IOS.EQ.0) THEN
+         INQUIRE(UNIT=LUN,NAME=CTMP)
+         IF (LENACT(CTMP).GT.LEN(CFILE)) THEN
+            WRITE (*,*)'CFILE in OPENWR is too short!'
+            WRITE (*,*)'Opening file ',CTMP(1:LENACT(CTMP))
+            WRITE (*,*)'Press RETURN to continue'
+            READ (*,*)
+         ELSE
+            CFILE = CTMP
+         ENDIF
+      ELSE
+C Special treatment under UNIX, to allow user to overwrite an
+C existing file
+         IF(IOS.EQ.128) THEN
+C            CALL EDICOM('SAV', 3)
+            CTMP=CFILE(IS:LFILE)//' exists, reuse it?'
+            CALL PROMPT(CTMP, 0)
+            READ(*,11,ERR=900,END=900) CDUM
+C            CALL EDICOM('RES', 3)
+            IF(CDUM.EQ.'Y' .OR. CDUM.EQ.'y') THEN
+               OPEN(UNIT=LUN, FILE=CFILE(IS:LFILE), STATUS='UNKNOWN')
+               CLOSE(UNIT=LUN, STATUS='DELETE')
+               GOTO 130
+            END IF
+         END IF
+         IF(ICCASE.EQ.1) THEN
+            ICCASE=0
+            CALL CONC(CFILE)
+            GOTO 130
+         END IF
+      END IF
+  900 CONTINUE
+      IER=IOS
+      RETURN
+      END
+      SUBROUTINE PROMPT(CBUF, LBUF)
+      CHARACTER CBUF*(*)
+      INTEGER   LBUF
+C---
+C Write CBUF to the terminal leaving the cursor at the end of CBUF
+C when finished.
+C---
+C CBUF    I    The prompt string
+C LBUF    I    The number of valid characters in CBUF (can be zero)
+C---
+      INTEGER   LENACT
+      INTEGER   LB
+C---
+      LB= LBUF
+      IF(LB.EQ.0) LB= LENACT(CBUF)
+      IF(LB.GT.0) THEN
+         WRITE(*,111) CBUF(:LB)
+  111    FORMAT(1X, A, ' ', $)
+      ELSE
+C Due to a Sun funny, writing nothing to the line should space the
+C cursor over one space, to allign with other text.
+         WRITE(*,121)
+  121    FORMAT(' ',$)
+      END IF
+      RETURN
+      END
+      SUBROUTINE CONC(CBUF)
+      CHARACTER CBUF*(*)
+C---
+C Convert case of CBUF to default case of system.
+C For Unix this is lower case.
+C---
+C CBUF    I/O  The file name to be converted.
+C---
+      CALL LOCASE(CBUF)
+      RETURN
+      END

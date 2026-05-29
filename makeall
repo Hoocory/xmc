@@ -1,0 +1,5 @@
+#!/bin/csh
+source setup
+make xmcx
+cp bin/xmc bin/xmc_stable
+

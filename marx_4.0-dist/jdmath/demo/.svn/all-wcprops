@@ -1,0 +1,35 @@
+K 25
+svn:wc:ra_dav:version-url
+V 50
+/svn/xmc/!svn/ver/16/xmc/marx_4.0-dist/jdmath/demo
+END
+Makefile.in
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/demo/Makefile.in
+END
+make.dat
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/demo/make.dat
+END
+nsort.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/demo/nsort.c
+END
+integ.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/demo/integ.c
+END
+binup.c
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/xmc/!svn/ver/2/xmc/marx_4.0-dist/jdmath/demo/binup.c
+END
