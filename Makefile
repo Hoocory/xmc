@@ -24,7 +24,9 @@ COMMA := ,
 #FC=		mpif77
 CFLAGS=         -fpic -g -W -Dg77Fortran=1 -std=gnu89 -Wno-error=implicit-function-declaration -Wno-implicit-function-declaration -Wno-error=return-mismatch -Wno-return-mismatch
 FFLAGS=		-fpic -g -Dg77Fortran=1 -std=legacy -fallow-argument-mismatch
-LFLAGS=         ${LF1}
+# Give install_name_tool room to expand Darwin dylib install names after link.
+DARWIN_HEADERPAD = $(if $(filter Darwin,$(UNAME)),-Wl$(COMMA)-headerpad_max_install_names,)
+LFLAGS=         ${LF1} ${DARWIN_HEADERPAD}
 # Optional directories may be empty on modern macOS; emit -L/-I only when present.
 PNG_LDFLAG = $(if $(strip ${PNGDIR}),-L${PNGDIR},)
 X11_LDFLAG = $(if $(strip ${X11DIR}),-L${X11DIR},)

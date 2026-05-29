@@ -619,10 +619,10 @@ if ( "$writesetup" == 'y' ) then
   endif
 endif
 
-# Regenerate compiler flag assignments so Makefile matches this machine's compiler.
+# Regenerate compiler/link flag assignments so Makefile matches this machine.
 if ( -e Makefile ) then
   set makefile_tmp="Makefile.tmp"
-  awk -v cflags="$cflags" -v fflags="$fflags" '{if ($0 ~ /^CFLAGS[ \t]*=/) print "CFLAGS=         " cflags; else if ($0 ~ /^FFLAGS[ \t]*=/) print "FFLAGS=\t\t" fflags; else print $0}' Makefile >! "$makefile_tmp"
+  awk -v cflags="$cflags" -v fflags="$fflags" '{if ($0 ~ /^CFLAGS[ \t]*=/) print "CFLAGS=         " cflags; else if ($0 ~ /^FFLAGS[ \t]*=/) print "FFLAGS=\t\t" fflags; else if ($0 ~ /^DARWIN_HEADERPAD[ \t]*=/) {print "DARWIN_HEADERPAD = $(if $(filter Darwin,$(UNAME)),-Wl$(COMMA)-headerpad_max_install_names,)"; seen_headerpad=1} else if ($0 ~ /^LFLAGS[ \t]*=/) {if (! seen_headerpad) print "DARWIN_HEADERPAD = $(if $(filter Darwin,$(UNAME)),-Wl$(COMMA)-headerpad_max_install_names,)"; print "LFLAGS=         ${LF1} ${DARWIN_HEADERPAD}"} else print $0}' Makefile >! "$makefile_tmp"
   if ( "$status" == "0" ) then
     /bin/mv -f "$makefile_tmp" Makefile
   else
