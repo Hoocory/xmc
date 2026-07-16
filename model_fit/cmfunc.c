@@ -578,7 +578,7 @@ double cmfunc (float params[], int nparams, float stepp[], photon_struct *model,
  /* write out cluster model stuff */
   for (k=0;k<mo->ncomponents;k++) {
     if (mo->ptu[k]==6) {
-      mo->res.K=1.00e34/1e6/4/M_PI*(mo->res.n0/0.001)*(mo->res.n0/0.001)*pow((mo->res.rcsize/(0.25*1e6*PARSEC)),2)/(0.25*1e6*PARSEC)*mo->res.rc*exp(tgamma(-1.5+3.0*mo->res.beta))/exp(tgamma(3.0*mo->res.beta));
+      mo->res.K=1.00e34/1e6/4/M_PI*(mo->res.n0/0.001)*(mo->res.n0/0.001)*pow((mo->res.rcsize/(0.25*1e6*PARSEC)),2)/(0.25*1e6*PARSEC)*mo->res.rc*exp(lgamma(-1.5+3.0*mo->res.beta))/exp(lgamma(3.0*mo->res.beta));
       fprintf(stderr,"Dl*Dl/Da = %e Mpc\n",mo->res.K/mo->norm[k]);
       if (mo->res.rsswitch==1) {
       fprintf(stderr,"Number of Scatters = %d \n",mo->scatter);
@@ -586,7 +586,7 @@ double cmfunc (float params[], int nparams, float stepp[], photon_struct *model,
       }
     } else
     if (mo->ptu[k]==10) {
-      mo->res.K=1.00e34/1e6/4/M_PI*(mo->res.n0/0.001)*(mo->res.n0/0.001)*pow((mo->res.rcsize/(0.25*1e6*PARSEC)),2)/(0.25*1e6*PARSEC)*mo->res.rc*exp(tgamma(-1.5+3.0*mo->res.beta))/exp(tgamma(3.0*mo->res.beta));
+      mo->res.K=1.00e34/1e6/4/M_PI*(mo->res.n0/0.001)*(mo->res.n0/0.001)*pow((mo->res.rcsize/(0.25*1e6*PARSEC)),2)/(0.25*1e6*PARSEC)*mo->res.rc*exp(lgamma(-1.5+3.0*mo->res.beta))/exp(lgamma(3.0*mo->res.beta));
       fprintf(stderr,"Dl*Dl/Da = %e Mpc\n",mo->res.K/mo->norm[k]);
       if (mo->res.rsswitch==1) {
       fprintf(stderr,"Number of Scatters = %d \n",mo->scatter);

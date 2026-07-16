@@ -1200,7 +1200,7 @@ totalc+=pow((1+((float)k)/(mo->res.rc/ARCSEC)*((float)k)/(mo->res.rc/ARCSEC)),-3
 
      }
     }
-      tempf=fabs(3236.*(mo->res.n0/0.001)*(mo->res.n0/0.001)*pow((mo->res.rcsize/(0.25*1e6*PARSEC)),3)*exp(tgamma(-1.5+3.0*mo->res.beta))/exp(tgamma(3.0*mo->res.beta))*totalc/totalb);
+      tempf=fabs(3236.*(mo->res.n0/0.001)*(mo->res.n0/0.001)*pow((mo->res.rcsize/(0.25*1e6*PARSEC)),3)*exp(lgamma(-1.5+3.0*mo->res.beta))/exp(lgamma(3.0*mo->res.beta))*totalc/totalb);
 
 
       totala=0; 
