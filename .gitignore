@@ -63,3 +63,6 @@ xspec/spectral
 bin/
 lib/
 setup
+# Local XMC observation inputs
+input_data/*
+!input_data/.gitkeep
